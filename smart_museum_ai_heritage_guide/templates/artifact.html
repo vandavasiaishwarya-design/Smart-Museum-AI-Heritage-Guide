@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }} – Smart Museum{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← Back to collection</a>
+<section class="detail-hero">
+  <div class="detail-symbol">🏺</div>
+  <div><p class="eyebrow">MUSEUM OBJECT RECORD</p><h1>{{ item.name }}</h1><p class="lead">{{ item.description }}</p><a class="button" href="{{ url_for('qr_page', object_id=item.id) }}">View QR code</a></div>
+</section>
+<div class="info-grid">
+  <article class="info-card"><span>01 · OBJECT</span><h3>What is it?</h3><p>{{ item.description }}</p></article>
+  <article class="info-card"><span>02 · PERIOD</span><h3>When is it from?</h3><p>{{ item.period }}</p></article>
+  <article class="info-card"><span>03 · ORIGIN</span><h3>Where did it come from?</h3><p>{{ item.origin }}</p></article>
+  <article class="info-card"><span>04 · PAST USE</span><h3>How was it used?</h3><p>{{ item.used_for }}</p></article>
+  <article class="info-card"><span>05 · SIGNIFICANCE</span><h3>Why is it important?</h3><p>{{ item.importance }}</p></article>
+  <article class="info-card"><span>REFERENCES</span><h3>Sources</h3><p>{% for source in item.sources %}{{ source }}{% if not loop.last %}, {% endif %}{% endfor %}</p></article>
+</div>
+<section class="chat-panel">
+  <p class="eyebrow">INTERACTIVE ASSISTANT</p><h2>Ask about this object</h2>
+  <p class="muted">Ask a question related to this object. Answers should be based on the available object record.</p>
+  <form id="chat-form" data-object-id="{{ item.id }}">
+    <input id="chat-question" type="text" placeholder="Example: Why is this object important?" required>
+    <button class="button" type="submit">Ask</button>
+  </form>
+  <div id="chat-answer" class="chat-answer" aria-live="polite">Your answer will appear here.</div>
+</section>
+<p class="notice"><strong>Verification note:</strong> This is a demonstration record. Historical details must be checked against the original catalogue or museum source.</p>
+{% endblock %}

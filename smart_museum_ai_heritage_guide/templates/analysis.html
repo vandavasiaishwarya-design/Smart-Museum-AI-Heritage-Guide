@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Compare Catalogues – Smart Museum{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← Back to home</a>
+<section class="page-heading"><p class="eyebrow">SOURCE COMPARISON</p><h1>Compare catalogue information</h1><p class="lead">Paste two catalogue excerpts about the same object. The system helps organise the information and keeps differing accounts visible.</p></section>
+<form method="post" class="compare-form">
+  <label>Catalogue Source A<textarea name="source_a" rows="8" placeholder="Paste the first catalogue excerpt here..." required></textarea></label>
+  <label>Catalogue Source B<textarea name="source_b" rows="8" placeholder="Paste the second catalogue excerpt here..." required></textarea></label>
+  <button class="button" type="submit">Compare sources</button>
+</form>
+{% if result %}
+<section class="results">
+  <div class="section-head"><h2>Comparison result</h2><span class="pill">{{ result.mode }}</span></div>
+  {% if result.ai_report %}
+    <article class="result-card"><h3>AI-generated comparison</h3><div class="preserve">{{ result.ai_report }}</div></article>
+  {% else %}
+    <article class="result-card"><h3>Overview</h3><p>{{ result.summary }}</p></article>
+    <div class="result-columns">
+      <article class="result-card"><h3>Common terms found</h3>{% for line in result.shared %}<p>{{ line }}</p>{% endfor %}</article>
+      <article class="result-card"><h3>Separate source accounts</h3>{% for line in result.differences %}<p>{{ line }}</p>{% endfor %}</article>
+    </div>
+    <article class="result-card"><h3>Source A excerpt</h3><p>{{ result.source_a }}</p></article>
+    <article class="result-card"><h3>Source B excerpt</h3><p>{{ result.source_b }}</p></article>
+  {% endif %}
+  <p class="notice"><strong>Important:</strong> Automated comparison is not proof of historical accuracy. A museum expert should review the original sources and references before publication.</p>
+</section>
+{% endif %}
+{% endblock %}

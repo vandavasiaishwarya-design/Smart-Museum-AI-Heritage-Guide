@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}QR Code – {{ item.name }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('artifact', object_id=item.id) }}">← Back to object</a>
+<section class="qr-layout">
+  <div><p class="eyebrow">SCAN TO EXPLORE</p><h1>{{ item.name }}</h1><p class="lead">Visitors can scan this code to open the information page for this object.</p>
+  {% if local_only %}<p class="notice warning"><strong>Local testing:</strong> This QR code uses your current local address. It will only work on devices that can reach your laptop. For public museum use, set PUBLIC_BASE_URL to your deployed website address.</p>{% endif %}
+  <p class="muted">QR destination: <code>{{ target }}</code></p></div>
+  <div class="qr-card"><img alt="QR code for {{ item.name }}" src="data:image/png;base64,{{ qr_data }}"><p>Scan with your phone camera</p></div>
+</section>
+{% endblock %}

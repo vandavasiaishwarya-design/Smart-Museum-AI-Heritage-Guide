@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Smart Museum – Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">EXPLORE HISTORY DIFFERENTLY</p>
+    <h1>Every object has a story.</h1>
+    <p class="lead">Scan, explore and understand the history behind museum objects with clear information and interactive assistance.</p>
+    <a class="button" href="#objects">Explore objects</a>
+  </div>
+  <div class="hero-art">🏺</div>
+</section>
+<section class="section-head" id="objects">
+  <div><p class="eyebrow">MUSEUM COLLECTION</p><h2>Explore historical objects</h2></div>
+  <span class="muted">Select an object to view its record</span>
+</section>
+<div class="cards">
+{% for item in objects %}
+  <article class="object-card">
+    <div class="object-icon">{% if loop.index == 1 %}🪙{% elif loop.index == 2 %}🗿{% else %}🏺{% endif %}</div>
+    <h3>{{ item.name }}</h3>
+    <p>{{ item.description }}</p>
+    <div class="actions">
+      <a class="button" href="{{ url_for('artifact', object_id=item.id) }}">View details</a>
+      <a class="text-link" href="{{ url_for('qr_page', object_id=item.id) }}">QR code</a>
+    </div>
+  </article>
+{% endfor %}
+</div>
+<section class="callout">
+  <div><p class="eyebrow">SOURCE-BASED LEARNING</p><h2>Have two catalogue entries?</h2><p>Compare the supplied excerpts, review what they share, and see where their accounts differ.</p></div>
+  <a class="button secondary" href="{{ url_for('catalogue_analysis') }}">Compare sources</a>
+</section>
+<p class="notice"><strong>Demo data notice:</strong> The object records on this website are placeholders. Replace them with verified museum information and real references before presenting historical claims as facts.</p>
+{% endblock %}
