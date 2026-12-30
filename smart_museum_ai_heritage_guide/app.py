@@ -47,23 +47,35 @@ OBJECTS = {
 }
 
 def ask_gemini(prompt):
-    """Optional Gemini integration. Returns None when no API key is configured."""
-    api_key = os.getenv("GEMINI_API_KEY")
+    """Generate an answer using OpenRouter."""
+    api_key = os.getenv("OPENROUTER_API_KEY")
     if not api_key:
         return None
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+    endpoint = "https://openrouter.ai/api/v1/chat/completions"
+
     try:
         response = requests.post(
             endpoint,
-            params={"key": api_key},
-            json={"contents": [{"parts": [{"text": prompt}]}]},
-            timeout=35,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json"
+            },
+            json={
+                "model": "openai/gpt-4o-mini",
+                "messages": [
+                    {"role": "user", "content": prompt}
+                ]
+            },
+            timeout=35
         )
+
         response.raise_for_status()
         data = response.json()
-        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-    except Exception:
+        return data["choices"][0]["message"]["content"].strip()
+
+    except Exception as e:
+        print("OpenRouter error:", e)
         return None
 
 def simple_catalogue_analysis(source_a, source_b):
